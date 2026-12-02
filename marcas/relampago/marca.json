@@ -1,0 +1,18 @@
+{
+  "nome": "Estúdio Relâmpago",
+  "descricao": "Marca fictícia de exemplo: um serviço que faz vídeos curtos pra pequenos negócios.",
+  "tom": "direto, animado, fala com o dono do negócio",
+  "cores": {
+    "primaria": "#6c4cf5",
+    "destaque": "#ffb703",
+    "fundo": "#f6f1ea",
+    "amarela": "#ffd23f",
+    "escura": "#191628"
+  },
+  "fonte_titulo": null,
+  "fonte_corpo": null,
+  "logo": null,
+  "voz": null,
+  "cta": "Saiba mais",
+  "legenda": {"caixa": "baixa", "cor": "amarela", "ativa": null, "contorno": "escura", "tamanho": 80, "y": 1520}
+}

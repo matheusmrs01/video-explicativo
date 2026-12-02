@@ -1,0 +1,66 @@
+{
+  "titulo": "Estúdio Relâmpago (demo de propaganda, marca fictícia)",
+  "marca": "relampago",
+  "trilha": "auto",
+  "cenas": [
+    {
+      "id": "dor-e-solucao",
+      "fundo": "rosa",
+      "falas": ["Fazer um vídeo pra sua padaria leva a tarde inteira.",
+                "Com a gente, é só pedir.",
+                "Você escreve uma frase e o vídeo fica pronto."],
+      "elementos": [
+        {"tipo": "painel", "id": "sem", "y": 600, "largura": 960, "altura": 600, "cor": "escura", "entrada": "nenhuma",
+         "rotulo": {"texto": "sem a gente", "estilo": "vermelha"},
+         "mover": [{"y": 300, "escala": 0.6, "na_palavra": "gente", "dur": 0.45}],
+         "escurecer": {"na_palavra": "gente"},
+         "filhos": [
+           {"tipo": "relogio", "x": 230, "y": -50, "raio": 115, "de": 3, "ate": 245, "dur_contagem": 3.2},
+           {"tipo": "lista", "x": -190, "y": 10, "largura": 400, "tamanho": 38, "marcador": "ponto", "intervalo": 0.5,
+            "itens": ["Roteiro", "Gravação", "Edição", "Legenda"]}
+         ]},
+        {"tipo": "painel", "id": "com", "y": 960, "largura": 960, "altura": 640, "cor": "menta", "na_palavra": "gente", "entrada": "subir",
+         "rotulo": {"texto": "com a gente", "estilo": "verde"},
+         "filhos": [
+           {"tipo": "chat", "rotulo": "Você, no Relâmpago:", "texto": "faz um vídeo sobre o pão de queijo", "largura": 840, "y": -90,
+            "na_palavra": "escreve", "resposta": "Vídeo pronto", "resposta_na_palavra": "pronto"},
+           {"tipo": "prop", "prop": "raio", "x": 330, "y": 170, "escala": 0.6, "na_palavra": "pronto"}
+         ]}
+      ],
+      "destaques": ["pronto"]
+    },
+    {
+      "id": "prova",
+      "fundo": "menta",
+      "falas": ["São mais de quarenta estilos diferentes."],
+      "elementos": [
+        {"tipo": "etiqueta", "texto": "+40 estilos", "estilo": "amarela", "y": 330, "na_palavra": "quarenta"},
+        {"tipo": "grade", "n": 10, "colunas": 5, "y": 820, "largura_card": 165, "altura_card": 290}
+      ],
+      "destaques": ["quarenta"]
+    },
+    {
+      "id": "pra-quem",
+      "fundo": "noite",
+      "falas": ["Tem um negócio?", "Então é pra você."],
+      "elementos": [
+        {"tipo": "etiqueta", "texto": "Tem um negócio?", "caixa": "normal", "estilo": "branca", "y": 290, "tamanho": 70},
+        {"tipo": "etiqueta", "texto": "É pra você.", "caixa": "normal", "estilo": "amarela", "y": 430, "tamanho": 70, "na_palavra": "entao"},
+        {"tipo": "celular", "y": 960, "escala": 0.95, "tela": "#3a2616", "na_palavra": "negocio", "entrada": "subir",
+         "filhos": [
+           {"tipo": "prop", "prop": "pao", "y": -40, "escala": 1.0},
+           {"tipo": "texto", "texto": "por que o pão tem *casquinha*?", "tamanho": 44, "cor": "branca", "y": 170, "largura": 330}
+         ]}
+      ]
+    },
+    {
+      "id": "cta",
+      "fundo": {"cor": "fundo", "padrao": "raios", "cor_padrao": "branca", "alfa_padrao": 0.5},
+      "falas": ["Pagamento único.", "O link está aqui embaixo."],
+      "elementos": [
+        {"tipo": "prop", "prop": "raio", "y": 560, "escala": 1.1, "idle": "pulsar"},
+        {"tipo": "cta", "titulo": "Pagamento único", "subtitulo": "O link está aqui embaixo", "y": 900, "na_palavra": "pagamento"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "titulo": "Como uma ideia vira empresa (demo explicativo)",
+  "trilha": "auto",
+  "cenas": [
+    {
+      "id": "gancho",
+      "fundo": {"cor": "noite", "padrao": "raios", "cor_padrao": "branca", "alfa_padrao": 0.05},
+      "falas": ["Toda grande empresa começou do mesmo jeito."],
+      "elementos": [
+        {"tipo": "etiqueta", "texto": "o segredo", "estilo": "amarela", "y": "topo"},
+        {"tipo": "prop", "prop": "predio", "y": 840, "escala": 2.4, "na_palavra": "empresa"},
+        {"tipo": "prop", "prop": "lampada", "x": 230, "y": 560, "escala": 0.7, "na_palavra": "mesmo", "entrada": "cair"}
+      ],
+      "destaques": ["empresa"],
+      "camera": [{"zoom": 1.12, "foco": [540, 840], "na_palavra": "jeito", "dur": 0.5}]
+    },
+    {
+      "id": "ideia",
+      "fundo": "creme",
+      "falas": ["Primeiro, alguém tem uma ideia.", "Uma só, bem simples."],
+      "elementos": [
+        {"tipo": "etiqueta", "texto": "passo 1", "estilo": "vermelha", "y": "topo"},
+        {"tipo": "prop", "prop": "lampada", "y": 820, "escala": 2.6, "na_palavra": "ideia", "destacar": ["simples"]},
+        {"tipo": "prop", "prop": "pessoa", "x": 840, "y": 1180, "escala": 0.8, "na_palavra": "alguem", "entrada": "direita"}
+      ],
+      "efeitos": [{"tipo": "estrelas", "na_palavra": "ideia"}],
+      "destaques": ["ideia"]
+    },
+    {
+      "id": "plano",
+      "fundo": "menta",
+      "falas": ["Depois, essa ideia vira um plano no papel."],
+      "elementos": [
+        {"tipo": "etiqueta", "texto": "passo 2", "estilo": "verde", "y": "topo"},
+        {"tipo": "prop", "prop": "lampada", "x": 540, "y": 700, "escala": 1.2,
+         "mover": [{"escala": 0.2, "alfa": 0, "y": 640, "na_palavra": "vira", "dur": 0.35}]},
+        {"tipo": "prop", "prop": "documento", "y": 660, "escala": 2.0, "na_palavra": "plano"},
+        {"tipo": "lista", "itens": ["Problema", "Solução", "Clientes"], "marcador": "check", "cor": "verde",
+         "y": 1120, "na_palavra": "papel", "intervalo": 0.25}
+      ]
+    },
+    {
+      "id": "tempo",
+      "fundo": "rosa",
+      "falas": ["E aí vem a parte que quase ninguém mostra: o tempo."],
+      "elementos": [
+        {"tipo": "etiqueta", "texto": "passo 3", "estilo": "vermelha", "y": "topo"},
+        {"tipo": "relogio", "y": 640, "escala": 1.6, "de": 0, "ate": 600, "na_palavra": "parte", "dur_contagem": 3},
+        {"tipo": "numero", "ate": 1000, "sufixo": " dias", "legenda": "até dar certo", "y": 1110, "tamanho": 150, "na_palavra": "tempo"}
+      ],
+      "enfase": ["tempo"]
+    },
+    {
+      "id": "decola",
+      "fundo": {"cima": "noite", "baixo": "azul"},
+      "falas": ["Até que um dia, ela decola."],
+      "elementos": [
+        {"tipo": "prop", "prop": "grafico", "x": 790, "y": 1130, "escala": 0.8, "na_palavra": "dia"},
+        {"tipo": "prop", "prop": "foguete", "x": 400, "y": 1050, "escala": 2.2, "na_palavra": "decola", "entrada": "subir", "idle": "nenhum",
+         "mover": [{"y": 420, "x": 560, "na_palavra": "decola", "atraso": 0.35, "dur": 0.9}]}
+      ],
+      "efeitos": [{"tipo": "confete", "na_palavra": "decola", "atraso": 0.3, "y": 700}, {"tipo": "zoom_punch", "na_palavra": "decola"}]
+    },
+    {
+      "id": "cta",
+      "fundo": {"cor": "creme", "padrao": "pontos", "cor_padrao": "suave", "alfa_padrao": 1},
+      "falas": ["Salva esse vídeo e começa a sua hoje."],
+      "elementos": [
+        {"tipo": "linha_tempo", "y": 650, "em": 0, "intervalo": 0.18, "marcos": [
+          {"rotulo": "ideia", "prop": "lampada"}, {"rotulo": "plano", "prop": "documento"},
+          {"rotulo": "tempo", "prop": "relogio"}, {"rotulo": "decola", "prop": "foguete"}]},
+        {"tipo": "cta", "titulo": "Salva esse vídeo", "subtitulo": "e começa a sua hoje", "y": 1080, "na_palavra": "salva"}
+      ]
+    }
+  ]
+}

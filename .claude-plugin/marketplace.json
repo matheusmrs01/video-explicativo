@@ -1,0 +1,11 @@
+{
+  "name": "video-explicativo",
+  "owner": { "name": "matheusmrs01" },
+  "plugins": [
+    {
+      "name": "video-explicativo",
+      "source": "./",
+      "description": "Skills para criar vídeos explicativos e propagandas animados em 2D flat, com voz por IA."
+    }
+  ]
+}

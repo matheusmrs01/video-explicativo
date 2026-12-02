@@ -13,6 +13,22 @@
 | `volume_trilha`, `bpm`, `sons`, `volume_sons` | volume da música (0.45), ritmo (100; reflexiva 66), efeitos sonoros (`true`) e o volume deles (1.0) |
 | `cenas` | lista de cenas |
 
+## Capa (`"capa"` no topo)
+A capa é desenhada à parte, sem animação, e sai em `saida/capa.png` + `capa.jpg` (1080x1920, pra subir como capa
+no Instagram/TikTok/Shorts). No render ela também vai embutida no MP4 como miniatura. Sem `"capa"`, usa o fim da
+primeira cena sem legenda. Comando: `capa <video>` (não gasta crédito).
+| campo | o que é |
+|---|---|
+| `fundo` | igual ao da cena (padrão: o fundo da 1ª cena) |
+| `etiqueta` | texto ou `{"texto", "estilo", "y"}` (padrão y 300) |
+| `elementos` | elementos como nas cenas, já no estado final (não use `na_palavra`) |
+| `titulo` | texto ou lista de linhas; `*palavra*` sai na cor de destaque. `y_titulo` (1400), `tamanho_titulo` (128), `cor_titulo` (branca), `cor_destaque` (amarela), `caixa` (alta) |
+| `subtitulo` | linha menor embaixo: `y_subtitulo` (1640), `tamanho_subtitulo` (50), `cor_subtitulo` |
+| `no_inicio` | segundos em que a capa aparece no começo do vídeo (padrão 0 = não aparece). Ex.: 0.2 pra rede que pega a miniatura do 1º quadro |
+| `t` | instante usado pro movimento parado (padrão 1.2) |
+
+Deixe o importante entre y 250 e 1680: o grid do perfil do Instagram corta as pontas.
+
 ## Cena
 | campo | o que é |
 |---|---|

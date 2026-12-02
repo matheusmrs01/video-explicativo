@@ -1,6 +1,6 @@
 {
   "name": "video-explicativo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Estúdio de vídeos explicativos e propagandas em 2D flat feitos em código: roteiro em beats, narração por IA, legendas palavra a palavra e elementos animados presos à fala (props, etiquetas, chat, checklist, antes/depois, CTA).",
   "keywords": ["video", "explicativo", "propaganda", "motion", "reels", "tiktok", "elevenlabs", "pt-br"]
 }

@@ -48,9 +48,11 @@ Da pasta do projeto do usuário: `python "${CLAUDE_PLUGIN_ROOT}/estudio/cli.py" 
    - **Música**: tema leve → `"trilha": "auto"`; tema sério, fé, reflexão → `"trilha": "reflexiva"` com
      `"volume_sons": 0.6`.
    - Final: `cta` (seguir, salvar, link) — propaganda sempre termina com a oferta da marca.
+4b. **Capa** — proponha junto com o plano: título curto e forte (até ~5 palavras, `*palavra*` em destaque),
+   o objeto principal do vídeo com `aura`, etiqueta com o tema/autor/marca e um subtítulo com a promessa.
 5. **Escrever o `video.json`** (formato em `referencia.md`). As palavras de `na_palavra` precisam estar nas
    falas da mesma cena (`"palavra#2"` = segunda vez).
-6. **Quadros de teste**: `quadros <slug>` (não gasta crédito; tempos estimados se a voz não existir).
+6. **Quadros de teste**: `quadros <slug>` e `capa <slug>` (não gasta crédito; tempos estimados se a voz não existir).
    **Olhe a imagem**: elemento cortado, texto pequeno demais, coisa atrás da legenda, cena vazia → corrija.
    Use tempos específicos pra conferir um momento (`quadros <slug> 3.2,4.0`). Mostre a grade ao usuário.
 7. **Voz.** `custo <slug>` mostra quantos créditos da ElevenLabs faltam (cada fala fica em cache; editar uma
@@ -58,7 +60,7 @@ Da pasta do projeto do usuário: `python "${CLAUDE_PLUGIN_ROOT}/estudio/cli.py" 
    padrão **Lendario Midias sociais** (`4za2kOXGgUd57HRSQ1fn`). Chave em `ELEVENLABS_API_KEY` ou no `.env` do
    projeto (nunca peça a chave no chat). Sem chave, o vídeo sai sem voz com tempos estimados — avise.
 8. **Render**: `render <slug>` (ou `--sem-voz`). Extraia 4–6 quadros do MP4 com ffmpeg e confira antes de
-   entregar. Entregue o caminho do MP4.
+   entregar. Entregue o caminho do MP4 e da `saida/capa.png` (a capa já vai embutida no MP4).
 
 ## Ajustes comuns
 - "Ficou vazio/parado": mais elementos entrando nas palavras, `mover`, `idle`, `camera` com zoom no objeto.

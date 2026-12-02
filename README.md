@@ -24,11 +24,12 @@ legenda e som.
 5. [Passo a passo de um vídeo](#passo-a-passo-de-um-vídeo)
 6. [Marcas (propagandas)](#marcas-propagandas)
 7. [Props (objetos)](#props-objetos)
-8. [Voz, música e som](#voz-música-e-som)
-9. [Comandos](#comandos)
-10. [O arquivo video.json](#o-arquivo-videojson)
-11. [Problemas comuns](#problemas-comuns)
-12. [Estrutura do projeto](#estrutura-do-projeto)
+8. [Capa](#capa)
+9. [Voz, música e som](#voz-música-e-som)
+10. [Comandos](#comandos)
+11. [O arquivo video.json](#o-arquivo-videojson)
+12. [Problemas comuns](#problemas-comuns)
+13. [Estrutura do projeto](#estrutura-do-projeto)
 
 ---
 
@@ -43,6 +44,7 @@ legenda e som.
 - **Voz por IA** com cache (editar uma frase só paga aquela frase), **legendas palavra a palavra** com
   destaque nas palavras-chave, **trilha gerada no código** (alegre ou reflexiva, sem direitos autorais) e
   **efeitos sonoros automáticos**, com mixagem que deixa a voz sempre na frente.
+- **Capa pronta pras redes** (`capa.png`, também embutida no MP4 como miniatura).
 - **Quadros de teste** antes do render, pra revisar sem gastar crédito.
 
 ## Instalação
@@ -107,7 +109,7 @@ seu-projeto/
 ├── videos/<nome>/
 │   ├── video.json           ← roteiro + o que aparece em cada palavra
 │   ├── teste/quadros.png    ← quadros de teste
-│   └── saida/<nome>.mp4     ← vídeo final
+│   └── saida/               ← <nome>.mp4 (vídeo final) + capa.png / capa.jpg
 ├── marcas/<id>/marca.json   ← cores, fontes, logo e voz de cada marca
 ├── props/<id>/prop.py       ← objetos que você criou
 └── cache/                   ← vozes já geradas (não apague se quiser reaproveitar)
@@ -120,7 +122,7 @@ O Claude segue sempre o mesmo caminho e para pra você aprovar nos pontos import
 2. **Roteiro** — escolhe o molde e escreve as falas. *Você aprova ou ajusta.*
 3. **Plano visual** — uma tabela com o que entra em cada frase. *Você aprova.*
 4. **Props e marca** que faltarem são criados.
-5. **Quadros de teste** — uma grade de imagens do vídeo, sem gastar crédito.
+5. **Quadros de teste e capa** — uma grade de imagens do vídeo e a capa, sem gastar crédito.
 6. **Render sem voz** (opcional) pra ver o movimento e o ritmo.
 7. **Custo da voz** — mostra os créditos. *Você confirma.*
 8. **Render final** com voz, conferido quadro a quadro antes de entregar.
@@ -161,6 +163,19 @@ def xicara(c, t, cor):          # c = contexto do pycairo, t = segundos (pra ani
 Regras do estilo: cores chapadas, sem contorno, volume só com um tom mais escuro, a sombra suave do estúdio
 (`fill_out`) e algum movimento próprio usando `t`.
 
+## Capa
+Cada vídeo ganha uma capa 1080x1920 em `saida/capa.png` (e `.jpg`): suba ela como capa no Instagram, TikTok ou
+Shorts. Ela também vai embutida no MP4, então aparece como miniatura no computador e no WhatsApp. Se o vídeo não
+tiver uma capa desenhada, o estúdio usa o fim da primeira cena. Exemplo:
+```json
+"capa": {
+  "etiqueta": "Você sabia?",
+  "elementos": [{"tipo": "prop", "prop": "coroa", "y": 800, "escala": 2.2, "aura": true}],
+  "titulo": ["o rei que", "*nunca* reinou"],
+  "subtitulo": "a história em 1 minuto"
+}
+```
+
 ## Voz, música e som
 - **Voz padrão**: "Lendario Midias sociais" (animada, boa pra redes sociais). Para temas sérios ou reflexivos,
   use uma voz mais calma — por exemplo a **Leo Antonio – Welcoming & Serene** (`EbiSUflQjzm4g7S895SC`, da
@@ -183,6 +198,7 @@ python "<pasta do plugin>/estudio/cli.py" <comando>
 | `prop <nome>` | preview (PNG + MP4) de um prop |
 | `marca <id>` | amostra da marca aplicada |
 | `quadros <video> [t1,t2,…]` | quadros de teste (não gasta crédito) |
+| `capa <video>` | gera a capa (`saida/capa.png` e `capa.jpg`) |
 | `custo <video>` | créditos de voz que ainda faltam gerar |
 | `render <video> [--sem-voz]` | gera o MP4 |
 | `vozes` | vozes da sua conta ElevenLabs |

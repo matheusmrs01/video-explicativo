@@ -78,7 +78,19 @@ class Video:
         return len(self.cenas) - 1
 
     def quadro(self, c, surf, gt):
+        cp = self.spec.get('capa') or {}
+        if gt < cp.get('no_inicio', 0): desenhar_capa(self, c, surf); return    # capa nos primeiros quadros
         i = self.cena_em(gt); desenhar_cena(self, i, gt, c, surf)
+
+    def capa(self, saida=None):
+        """saida/capa.png (1080x1920) — pra subir como capa no Instagram/TikTok/Shorts. Também gera capa.jpg"""
+        from PIL import Image
+        if not self.cenas: self.montar(gerar=False)
+        s, c = nova_tela(); desenhar_capa(self, c, s)
+        saida = saida or os.path.join(self.pasta, 'saida', 'capa.png'); os.makedirs(os.path.dirname(saida), exist_ok=True)
+        s.write_to_png(saida)
+        Image.open(saida).convert('RGB').save(saida.replace('.png', '.jpg'), quality=92)
+        return saida
 
     # ---------------- saída ----------------
     def render(self, saida=None, gerar_voz=True):
@@ -102,6 +114,12 @@ class Video:
             subprocess.run([ff, '-nostdin', '-y', '-v', 'error', '-i', mudo, '-i', m4a, '-map', '0:v', '-map', '1:a', '-c', 'copy', saida],
                            check=True, stdin=subprocess.DEVNULL)
             for x in (wav, m4a, mudo): os.remove(x)
+        capa = self.capa(os.path.join(os.path.dirname(saida), 'capa.png'))      # capa embutida no MP4 (miniatura)
+        tmp = saida.replace('.mp4', '_capa.mp4')
+        r = subprocess.run([ff, '-nostdin', '-y', '-v', 'error', '-i', saida, '-i', capa.replace('.png', '.jpg'), '-map', '0', '-map', '1',
+                            '-c', 'copy', '-disposition:v:1', 'attached_pic', tmp], stdin=subprocess.DEVNULL)
+        if r.returncode == 0: os.replace(tmp, saida)
+        elif os.path.exists(tmp): os.remove(tmp)
         return saida
 
     def quadros(self, saida=None, tempos=None, por_cena=2):
@@ -231,7 +249,28 @@ def transicao(c, v, i, lt, dur):
     if prox == 'fade' and lt > dur - .2:
         c.set_source_rgba(*cor, (lt - (dur - .2)) / .2); c.paint()
 
-def desenhar_cena(v, i, gt, c, surf):
+def desenhar_capa(v, c, surf):
+    """capa do vídeo: o campo "capa" do video.json; sem ele, o fim da primeira cena sem legenda"""
+    cp = v.spec.get('capa')
+    if not cp:
+        sc = v.cenas[0]; desenhar_cena(v, 0, sc['start'] + sc['dur'] - .25, c, surf, legenda_=False, transicao_=False); return
+    cena = dict(id='capa', start=0, dur=99, words=[], gwords=[], spec=dict(cp, camera_fixa=True))
+    ctx = EL.Ctx(cena, 30.0, cp.get('t', 1.2), v.tema, v.pasta)
+    fundo(c, cp.get('fundo', v.cenas[0]['spec'].get('fundo')), ctx)
+    for el in cp.get('elementos', []): EL.desenhar(c, dict(el, entrada='nenhuma'), ctx)
+    if cp.get('etiqueta'):
+        et = cp['etiqueta'] if isinstance(cp['etiqueta'], dict) else {'texto': cp['etiqueta']}
+        EL.desenhar(c, dict({'tipo': 'etiqueta', 'y': 300, 'tamanho': 70, 'idle': 'nenhum'}, **et, entrada='nenhuma'), ctx)
+    if cp.get('titulo'):
+        linhas = cp['titulo'] if isinstance(cp['titulo'], list) else [cp['titulo']]
+        EL.desenhar(c, {'tipo': 'texto', 'linhas': linhas, 'y': cp.get('y_titulo', 1400), 'tamanho': cp.get('tamanho_titulo', 128),
+                        'cor': cp.get('cor_titulo', 'branca'), 'cor_destaque': cp.get('cor_destaque', 'amarela'),
+                        'contorno': cp.get('contorno_titulo', 12), 'caixa': cp.get('caixa', 'alta'), 'entrada': 'nenhuma', 'idle': 'nenhum'}, ctx)
+    if cp.get('subtitulo'):
+        EL.desenhar(c, {'tipo': 'texto', 'texto': cp['subtitulo'], 'y': cp.get('y_subtitulo', 1640), 'tamanho': cp.get('tamanho_subtitulo', 50),
+                        'cor': cp.get('cor_subtitulo', 'amarela'), 'contorno': 7, 'largura': 940, 'entrada': 'nenhuma', 'idle': 'nenhum'}, ctx)
+
+def desenhar_cena(v, i, gt, c, surf, legenda_=True, transicao_=True):
     sc = v.cenas[i]; spec = sc['spec']; lt = gt - sc['start']
     ctx = EL.Ctx(sc, lt, gt, v.tema, v.pasta)
     z, (fx, fy), (tx, ty) = camera(sc, ctx)
@@ -254,5 +293,5 @@ def desenhar_cena(v, i, gt, c, surf):
             t1 = ctx.t1(ef, t0); a = ef.get('alfa', .6) * clamp01((lt - t0) / .3)
             if t1 is not None: a *= 1 - clamp01((lt - t1) / .3)
             E.dim(c, a)
-    legenda(c, v, sc, gt)
-    transicao(c, v, i, lt, sc['dur'])
+    if legenda_: legenda(c, v, sc, gt)
+    if transicao_: transicao(c, v, i, lt, sc['dur'])
